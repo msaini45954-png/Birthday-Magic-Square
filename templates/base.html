@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Square</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div id="main">
+        <h1>Magic Square Generator</h1><br>
+        <h2>Enter Date of Birth in (DD,MM,CC,YY) format</h2>
+        <form method='POST'>
+            {% csrf_token %}
+            <input type="number" name="DD" placeholder="DD" min="1" max="31" class="date" required>
+            <input type="number" name="MM" placeholder="MM" min="1" max="12" class="date" required>
+            <input type="number" name="CC" placeholder="CC" min="1" max="99" class="date" required>
+            <input type="number" name="YY" placeholder="YY" min="0" max="99" class="date" required>
+            <br><br><input type="submit" name="submit" value="Generate" id="enter">
+        </form>
+    </div>
+    <div id='box'>
+        {% if is_click %}
+        <table>
+            {% for lst in sq_list %}
+                <tr>
+                    <td>{{lst.0}}</td>
+                    <td>{{lst.1}}</td>
+                    <td>{{lst.2}}</td>
+                    <td>{{lst.3}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+    {% if is_click %}
+    <h2>Magic Constant:{{magic_constant}}</h2>
+    {% endif %}
+</body>
+</html>
