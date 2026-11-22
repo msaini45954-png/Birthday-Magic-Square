@@ -1,140 +1,298 @@
-body {
-    background-color: #2C2C54;
-    color: #E0E0E0;
-    font-family: Arial, sans-serif;
+
+/* ==============================
+   Global Styling
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    min-height: 100vh;
+    padding: 40px 15px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #E0E0E0;
+
+    background:
+        radial-gradient(circle at top left, #484080, transparent 40%),
+        radial-gradient(circle at bottom right, #172554, transparent 40%),
+        linear-gradient(135deg, #15152E, #2C2C54);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    animation: fadeIn 1s ease;
+}
+
+/* ==============================
+   Main Container
+================================ */
+
+#main {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ==============================
+   Headings
+================================ */
 
 h1 {
-    text-align: center;
+    font-size: clamp(26px, 5vw, 38px);
     color: #FFD700;
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+
+    animation: glow 2s infinite alternate;
 }
 
-h2,
+h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #E0E0E0;
+}
+
+/* ==============================
+   DOB Form
+================================ */
+
 form {
     text-align: center;
 }
 
 .date {
-    width: 55px;
+    width: 85px;
     height: 55px;
+    margin: 6px;
+
+    padding: 0 8px;
+
     text-align: center;
-    font-size: 18px;
-    margin: 5px;
+    text-align-last: center;
+
+    font-size: 17px;
+    font-weight: 600;
+
     color: #FFD700;
     background-color: #1B1B3A;
-    border: 2px solid #FFD700;
-    border-radius: 8px;
-}
 
-input::placeholder {
-    margin-left: -14px;
-    color: #FFC107;
-}
+    border: 2px solid rgba(255, 215, 0, 0.7);
+    border-radius: 10px;
 
-#enter {
-    background-color: #FFD700;
-    color: #2C2C54;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 6px;
     cursor: pointer;
-}
 
-body {
-    animation: fadeIn 1s ease-in;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-h1 {
-    animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-    from {
-        /* text-shadow: 0 0 5px #00E5FF; */
-        text-shadow: 0 0 10px #FFD700;
-    }
-
-    to {
-        text-shadow: 0 0 20px #00E5FF, 0 0 30px #00E5FF;
-    }
-}
-
-.date {
     transition: all 0.3s ease;
 }
 
 .date:hover {
-    transform: scale(1.1);
+    border-color: #00E5FF;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+    transform: translateY(-3px);
 }
 
 .date:focus {
     outline: none;
-    transform: scale(1.15);
-    box-shadow: 0 0 10px #00E5FF;
+    border-color: #00E5FF;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
 }
 
+.date option {
+    background-color: #1B1B3A;
+    color: #FFD700;
+}
+
+/* ==============================
+   Generate Button
+================================ */
+
 #enter {
-    transition: all 0.2s ease;
+    padding: 13px 35px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    color: #1B1B3A;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+
+    transition: all 0.3s ease;
 }
 
 #enter:hover {
-    transform: scale(1.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(255, 215, 0, 0.4);
 }
 
 #enter:active {
     transform: scale(0.95);
 }
 
-.date {
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-
-    100% {
-        transform: translateY(0px);
-    }
-}
-
-#box {
+.error {
+    color: #ff8080;
+    font-weight: bold;
     text-align: center;
 }
+
+/* ==============================
+   Magic Square Container
+================================ */
+
+#box {
+    width: 100%;
+    margin-top: 35px;
+    text-align: center;
+}
+
+/* ==============================
+   Magic Square Table
+================================ */
 
 table {
     margin: 20px auto;
-}
 
-table,
-td {
-    border: 2px solid #FFD700;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 7px;
 }
 
 td {
-    padding: 10px;
+    width: 75px;
+    height: 75px;
+
     text-align: center;
-    width: 50px;
-    height: 50px;
+    vertical-align: middle;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    color: #FFD700;
+    background: rgba(27, 27, 58, 0.9);
+
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    transition: all 0.3s ease;
 }
 
-td {
-    background-color: #1B1B3A;
+td:hover {
+    color: #00E5FF;
+    border-color: #00E5FF;
+
+    background: rgba(0, 229, 255, 0.1);
+
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+/* ==============================
+   Magic Constant
+================================ */
+
+body > h2 {
+    margin-top: 25px;
+    padding: 18px 30px;
+
+    font-size: 21px;
+    font-weight: bold;
+
     color: #FFD700;
+
+    background: rgba(255, 215, 0, 0.08);
+
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   Animations
+================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 15px rgba(255, 215, 0, 0.8),
+            0 0 25px rgba(0, 229, 255, 0.3);
+    }
+}
+
+/* ==============================
+   Responsive Design
+================================ */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 25px 10px;
+    }
+
+    #main {
+        padding: 30px 12px;
+    }
+
+    h2 {
+        font-size: 15px;
+    }
+
+    .date {
+        width: 65px;
+        height: 50px;
+        margin: 4px;
+        font-size: 15px;
+    }
+
+    td {
+        width: 60px;
+        height: 60px;
+        font-size: 18px;
+    }
+
+    table {
+        border-spacing: 5px;
+    }
+
+    body > h2 {
+        padding: 15px 20px;
+        font-size: 18px;
+    }
 }

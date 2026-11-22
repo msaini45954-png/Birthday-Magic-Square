@@ -9,16 +9,35 @@
 </head>
 <body>
     <div id="main">
-        <h1>Magic Square Generator</h1><br>
+        <h1>Magic Square Generator</h1>
         <h2>Enter Date of Birth in (DD,MM,CC,YY) format</h2>
         <form method='POST'>
             {% csrf_token %}
-            <input type="number" name="DD" placeholder="DD" min="1" max="31" class="date" required>
-            <input type="number" name="MM" placeholder="MM" min="1" max="12" class="date" required>
-            <input type="number" name="CC" placeholder="CC" min="1" max="99" class="date" required>
-            <input type="number" name="YY" placeholder="YY" min="0" max="99" class="date" required>
+            <select name="DD" class="date" required>
+                {% for value in dd_options %}
+                    <option value="{{ value }}" {% if selected_dd == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+            <select name="MM" class="date" required>
+                {% for value in mm_options %}
+                    <option value="{{ value }}" {% if selected_mm == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+            <select name="CC" class="date" required>
+                {% for value in cc_options %}
+                    <option value="{{ value }}" {% if selected_cc == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+            <select name="YY" class="date" required>
+                {% for value in yy_options %}
+                    <option value="{{ value }}" {% if selected_yy == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
             <br><br><input type="submit" name="submit" value="Generate" id="enter">
         </form>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
     </div>
     <div id='box'>
         {% if is_click %}
