@@ -45,7 +45,10 @@ The application then uses the project's traditional Birthday Magic Square formul
 ## 📸 Screenshots
 
 <!-- Add your project screenshots here -->
-
+<p align="center">
+  <img src="screenshots/magic_sq_ss.png" width="800" alt="Desktop View">
+  <img src="screenshots/magic_sq_ss-1.png" width="800" alt="Desktop View">
+</p>
 <!-- Example:
 ![Home Page](screenshots/home.png)
 ![Generated Magic Square](screenshots/magic-square.png)
