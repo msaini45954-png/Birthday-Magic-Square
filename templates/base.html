@@ -14,21 +14,25 @@
         <form method='POST'>
             {% csrf_token %}
             <select name="DD" class="date" required>
+                <option value="" disabled {% if selected_dd == None %}selected{% endif %}>&nbsp DD</option>
                 {% for value in dd_options %}
                     <option value="{{ value }}" {% if selected_dd == value %}selected{% endif %}>{{ value }}</option>
                 {% endfor %}
             </select>
             <select name="MM" class="date" required>
+                <option value="" disabled {% if selected_mm == None %}selected{% endif %}>&nbsp MM</option>
                 {% for value in mm_options %}
                     <option value="{{ value }}" {% if selected_mm == value %}selected{% endif %}>{{ value }}</option>
                 {% endfor %}
             </select>
             <select name="CC" class="date" required>
+                <option value="" disabled {% if selected_cc == None %}selected{% endif %}>&nbsp CC</option>
                 {% for value in cc_options %}
                     <option value="{{ value }}" {% if selected_cc == value %}selected{% endif %}>{{ value }}</option>
                 {% endfor %}
             </select>
             <select name="YY" class="date" required>
+                <option value="" disabled {% if selected_yy == None %}selected{% endif %}>&nbsp YY</option>
                 {% for value in yy_options %}
                     <option value="{{ value }}" {% if selected_yy == value %}selected{% endif %}>{{ value }}</option>
                 {% endfor %}

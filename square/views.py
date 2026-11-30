@@ -12,10 +12,10 @@ def home(request):
         "mm_options": range(1, 13),
         "cc_options": range(15, 31),
         "yy_options": range(0, 100),
-        "selected_dd": 1,
-        "selected_mm": 1,
-        "selected_cc": 1,
-        "selected_yy": 0,
+        "selected_dd": None,
+        "selected_mm": None,
+        "selected_cc": None,
+        "selected_yy": None,
         "error": None,
     }
 

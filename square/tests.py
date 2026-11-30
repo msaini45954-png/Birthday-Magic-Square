@@ -3,6 +3,14 @@ from django.urls import reverse
 
 
 class DateValidationTests(TestCase):
+    def test_get_request_shows_placeholders(self):
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "<option value=\"\" disabled selected>DD</option>", html=True)
+        self.assertContains(response, "<option value=\"\" disabled selected>MM</option>", html=True)
+        self.assertContains(response, "<option value=\"\" disabled selected>CC</option>", html=True)
+        self.assertContains(response, "<option value=\"\" disabled selected>YY</option>", html=True)
+
     def test_rejects_31_february(self):
         response = self.client.post(reverse("home"), {
             "DD": "31",
